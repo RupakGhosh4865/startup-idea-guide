@@ -13,6 +13,7 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
   <img src="backend-stack/pages/page-01.jpg" alt="Backend Stack guide cover" width="260" />
   <img src="agentic-ai-survival/pages/page-01.jpg" alt="Agentic AI Survival guide cover" width="260" />
   <img src="genai-engineer-roadmap/pages/page-01.jpg" alt="GenAI Engineer Roadmap 2026 guide cover" width="260" />
+  <img src="langchain-ep1/pages/page-01.jpg" alt="LangChain Series EP 1 guide cover" width="260" />
 </p>
 
 ## 📄 Guides
@@ -29,6 +30,7 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
 | **Kaunsa Backend Stack?** — kaam + team: FastAPI · Django · Node.js · Spring Boot · Go · Rust · Postgres · Redis · REST · gRPC | [Free PDF](https://upaaylabs.com/learn/backend-stack.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/backend-stack/) |
 | **Agentic AI Project Kaise Bachaye?** — Gartner ka 40% cancel: Value · Cost · Risk rules + SURVIVE checklist | [Free PDF](https://upaaylabs.com/learn/agentic-ai-survival.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/agentic-ai-survival/) |
 | **GenAI Engineer Roadmap 2026** — 8 levels (Python se LoRA tak) · 3 projects · 31 reported interview sawaal · 90-din plan | [Free PDF](https://upaaylabs.com/learn/genai-engineer-roadmap.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/genai-engineer-roadmap/) |
+| **LangChain Series · EP 1: 6 Core Concepts** — Models · Prompts · Chains · Indexing · Memory · Agents + kya legacy hai (v1 code) | [Free PDF](https://upaaylabs.com/learn/langchain-ep1.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep1/) |
 
 ## 1 · Startup Idea se Paying Customer tak
 
@@ -221,6 +223,28 @@ Client ne agentic AI project approve kar diya — par Gartner (June 2025) kehta 
   <img src="genai-engineer-roadmap/pages/page-03.jpg" alt="The map: 8 levels" width="240" />
   <img src="genai-engineer-roadmap/pages/page-09.jpg" alt="Level 5: Evals" width="240" />
   <img src="genai-engineer-roadmap/pages/page-16.jpg" alt="Reported interview sawaal: RAG" width="240" />
+</p>
+
+## 11 · LangChain Series · EP 1: 6 Core Concepts
+
+YouTube wala LangChain code purana toh nahi? LangChain 1.0 (Oct 2025) ke baad **Chains aur Memory** ke purane implementations legacy hain. Episode 1 mein 6 concepts, zero se, v1 ke sahi code ke saath:
+
+| # | Concept | Ek line |
+| --- | --- | --- |
+| 1 | **Models** | AI ka engine: chat model + embedding model, `init_chat_model("provider:model")` |
+| 2 | **Prompts** | `ChatPromptTemplate`: template + variables, system/human roles, few-shot |
+| 3 | **Chains** | Assembly line: `prompt \| model \| parser` (LCEL) |
+| 4 | **Indexing** | Load → split → embed → store: RAG ki neev |
+| 5 | **Memory** | LLM stateless hai: checkpointer + `thread_id` |
+| 6 | **Agents** | Model decide kare: jawab ya tool, `create_agent` + `@tool` |
+| ★ | **Legacy** | `LLMChain`, `ConversationChain`, purani memory classes → `langchain-classic`; agents → `create_agent` |
+
+Series: 8 episodes. EP 2 (coming soon): Models ka live code.
+
+<p>
+  <img src="langchain-ep1/pages/page-02.jpg" alt="6 core concepts ek nazar mein" width="240" />
+  <img src="langchain-ep1/pages/page-07.jpg" alt="Memory: checkpointer aur thread_id" width="240" />
+  <img src="langchain-ep1/pages/page-09.jpg" alt="Legacy vs LangChain v1" width="240" />
 </p>
 
 ---
