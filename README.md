@@ -14,6 +14,7 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
   <img src="agentic-ai-survival/pages/page-01.jpg" alt="Agentic AI Survival guide cover" width="260" />
   <img src="genai-engineer-roadmap/pages/page-01.jpg" alt="GenAI Engineer Roadmap 2026 guide cover" width="260" />
   <img src="langchain-ep1/pages/page-01.jpg" alt="LangChain Series EP 1 guide cover" width="260" />
+  <img src="langchain-ep2/pages/page-01.jpg" alt="LangChain Series EP 2 guide cover" width="260" />
 </p>
 
 ## 📄 Guides
@@ -31,6 +32,7 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
 | **Agentic AI Project Kaise Bachaye?** — Gartner ka 40% cancel: Value · Cost · Risk rules + SURVIVE checklist | [Free PDF](https://upaaylabs.com/learn/agentic-ai-survival.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/agentic-ai-survival/) |
 | **GenAI Engineer Roadmap 2026** — 8 levels (Python se LoRA tak) · 3 projects · 31 reported interview sawaal · 90-din plan | [Free PDF](https://upaaylabs.com/learn/genai-engineer-roadmap.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/genai-engineer-roadmap/) |
 | **LangChain Series · EP 1: 6 Core Concepts** — Models · Prompts · Chains · Indexing · Memory · Agents + kya legacy hai (v1 code) | [Free PDF](https://upaaylabs.com/learn/langchain-ep1.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep1/) |
+| **LangChain Series · EP 2: Models Live Code** — setup · chat model · OpenAI ⇄ Claude ⇄ Gemini 1 line mein · Hugging Face · embeddings | [Free PDF](https://upaaylabs.com/learn/langchain-ep2.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep2/) |
 
 ## 1 · Startup Idea se Paying Customer tak
 
@@ -239,12 +241,32 @@ YouTube wala LangChain code purana toh nahi? LangChain 1.0 (Oct 2025) ke baad **
 | 6 | **Agents** | Model decide kare: jawab ya tool, `create_agent` + `@tool` |
 | ★ | **Legacy** | `LLMChain`, `ConversationChain`, purani memory classes → `langchain-classic`; agents → `create_agent` |
 
-Series: 8 episodes. EP 2 (coming soon): Models ka live code.
+Series: 8 episodes. EP 2: Models ka live code (neeche).
 
 <p>
   <img src="langchain-ep1/pages/page-02.jpg" alt="6 core concepts ek nazar mein" width="240" />
   <img src="langchain-ep1/pages/page-07.jpg" alt="Memory: checkpointer aur thread_id" width="240" />
   <img src="langchain-ep1/pages/page-09.jpg" alt="Legacy vs LangChain v1" width="240" />
+</p>
+
+## 12 · LangChain Series · EP 2: Models Live Code
+
+OpenAI se Claude pe switch: kitni lines badloge? **Sirf ek.** Episode 2 mein models ka chalne wala code (langchain 1.5 pe check kiya):
+
+| # | Part | Ek line |
+| --- | --- | --- |
+| 1 | **Setup** | `python -m venv venv`, requirements.txt, keys sirf `.env` mein (+ `.gitignore`) |
+| 2 | **Pehla call** | `ChatOpenAI(model, temperature)` → `.invoke()` → `result.content` (aur `.text`, `usage_metadata`) |
+| 3 | **Messages** | `SystemMessage` + `HumanMessage`, LLM vs chat model, `.stream()` + `.batch()` |
+| 4 | **Switch** | `init_chat_model("openai:…")` → `"anthropic:…"` → `"google_genai:…"`: package + key + 1 string |
+| 5 | **Hugging Face** | `HuggingFaceEndpoint` (API, bina GPU) ya `HuggingFacePipeline` (local) → `ChatHuggingFace` |
+| 6 | **Embeddings** | `embed_query` / `embed_documents` + cosine similarity = semantic search (RAG ki neev) |
+| ! | **.env leak** | Key revoke karo, nayi banao, `git rm --cached .env` + common errors ke fix |
+
+<p>
+  <img src="langchain-ep2/pages/page-06.jpg" alt="OpenAI se Claude: init_chat_model ke saath 1 line" width="240" />
+  <img src="langchain-ep2/pages/page-08.jpg" alt="Embeddings aur vada pav semantic search" width="240" />
+  <img src="langchain-ep2/pages/page-10.jpg" alt=".env leak fix aur common errors" width="240" />
 </p>
 
 ---
