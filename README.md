@@ -15,6 +15,12 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
   <img src="genai-engineer-roadmap/pages/page-01.jpg" alt="GenAI Engineer Roadmap 2026 guide cover" width="260" />
   <img src="langchain-ep1/pages/page-01.jpg" alt="LangChain Series EP 1 guide cover" width="260" />
   <img src="langchain-ep2/pages/page-01.jpg" alt="LangChain Series EP 2 guide cover" width="260" />
+  <img src="langchain-ep3/pages/page-01.jpg" alt="LangChain Series EP 3 guide cover" width="260" />
+  <img src="langchain-ep4/pages/page-01.jpg" alt="LangChain Series EP 4 guide cover" width="260" />
+  <img src="langchain-ep5/pages/page-01.jpg" alt="LangChain Series EP 5 guide cover" width="260" />
+  <img src="langchain-ep6/pages/page-01.jpg" alt="LangChain Series EP 6 guide cover" width="260" />
+  <img src="langchain-ep7/pages/page-01.jpg" alt="LangChain Series EP 7 guide cover" width="260" />
+  <img src="langchain-ep8/pages/page-01.jpg" alt="LangChain Series EP 8 guide cover" width="260" />
 </p>
 
 ## 📄 Guides
@@ -33,6 +39,12 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
 | **GenAI Engineer Roadmap 2026** — 8 levels (Python se LoRA tak) · 3 projects · 31 reported interview sawaal · 90-din plan | [Free PDF](https://upaaylabs.com/learn/genai-engineer-roadmap.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/genai-engineer-roadmap/) |
 | **LangChain Series · EP 1: 6 Core Concepts** — Models · Prompts · Chains · Indexing · Memory · Agents + kya legacy hai (v1 code) | [Free PDF](https://upaaylabs.com/learn/langchain-ep1.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep1/) |
 | **LangChain Series · EP 2: Models Live Code** — setup · chat model · OpenAI ⇄ Claude ⇄ Gemini 1 line mein · Hugging Face · embeddings | [Free PDF](https://upaaylabs.com/learn/langchain-ep2.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep2/) |
+| **LangChain Series · EP 3: Prompts → Parsers** — PromptTemplate · messages · few-shot · structured output · 4 output parsers | [Free PDF](https://upaaylabs.com/learn/langchain-ep3.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep3/) |
+| **LangChain Series · EP 4: Chains (LCEL)** — pipe · sequential · parallel · conditional · Runnables · retry + fallback | [Free PDF](https://upaaylabs.com/learn/langchain-ep4.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep4/) |
+| **LangChain Series · EP 5: Indexing + RAG** — load · split · embed · Chroma · retriever · page number ke saath jawab | [Free PDF](https://upaaylabs.com/learn/langchain-ep5.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep5/) |
+| **LangChain Series · EP 6: Memory** — checkpointer + thread_id · SQLite / Postgres · trim · summary · long-term store | [Free PDF](https://upaaylabs.com/learn/langchain-ep6.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep6/) |
+| **LangChain Series · EP 7: Agents + Tools** — @tool · create_agent · middleware · human-in-the-loop · structured response | [Free PDF](https://upaaylabs.com/learn/langchain-ep7.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep7/) |
+| **LangChain Series · EP 8: Full Project** — RAG agent end to end: ingest · search tool · memory · FastAPI · Streamlit · eval | [Free PDF](https://upaaylabs.com/learn/langchain-ep8.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep8/) |
 
 ## 1 · Startup Idea se Paying Customer tak
 
@@ -241,7 +253,7 @@ YouTube wala LangChain code purana toh nahi? LangChain 1.0 (Oct 2025) ke baad **
 | 6 | **Agents** | Model decide kare: jawab ya tool, `create_agent` + `@tool` |
 | ★ | **Legacy** | `LLMChain`, `ConversationChain`, purani memory classes → `langchain-classic`; agents → `create_agent` |
 
-Series: 8 episodes. EP 2: Models ka live code (neeche).
+Series: 8 episodes, sab live — EP 2 se EP 8 neeche.
 
 <p>
   <img src="langchain-ep1/pages/page-02.jpg" alt="6 core concepts ek nazar mein" width="240" />
@@ -267,6 +279,120 @@ OpenAI se Claude pe switch: kitni lines badloge? **Sirf ek.** Episode 2 mein mod
   <img src="langchain-ep2/pages/page-06.jpg" alt="OpenAI se Claude: init_chat_model ke saath 1 line" width="240" />
   <img src="langchain-ep2/pages/page-08.jpg" alt="Embeddings aur vada pav semantic search" width="240" />
   <img src="langchain-ep2/pages/page-10.jpg" alt=".env leak fix aur common errors" width="240" />
+</p>
+
+## 13 · LangChain Series · EP 3: Prompts → Parsers
+
+AI se sirf JSON maanga, aaya "Sure! Here is your JSON…" aur app crash? Episode 3 (langchain 1.5 / core 1.9 pe check kiya):
+
+| # | Part | Ek line |
+| --- | --- | --- |
+| 1 | **PromptTemplate** | `input_variables` + `validate_template=True` (missing variable pe turant error), `dumps` / `loads` (`save()` deprecated) |
+| 2 | **Messages** | System / Human / AI, model stateless hai isliye poori history bhejo |
+| 3 | **ChatPromptTemplate** | `(role, text)` tuples, SystemMessage object ke braces nahi bharte, `MessagesPlaceholder` |
+| 4 | **Few-shot** | `FewShotChatMessagePromptTemplate`: 2–5 examples, format pakdo |
+| 5 | **Structured output** | `with_structured_output(Schema)`: TypedDict / JSON schema = dict, Pydantic = validated object |
+| 6 | **Parsers** | Str · Json (schema check nahi) · Structured (legacy, `langchain_classic`) · Pydantic |
+
+<p>
+  <img src="langchain-ep3/pages/page-06.jpg" alt="ChatPromptTemplate, trap aur MessagesPlaceholder" width="240" />
+  <img src="langchain-ep3/pages/page-08.jpg" alt="Structured output: TypedDict, Pydantic, JSON schema" width="240" />
+  <img src="langchain-ep3/pages/page-11.jpg" alt="Parser vs structured output" width="240" />
+</p>
+
+## 14 · LangChain Series · EP 4: Chains (LCEL)
+
+Ek input, kai kaam — ek line ki chain:
+
+| # | Part | Ek line |
+| --- | --- | --- |
+| 1 | **Pipe** | `prompt \| model \| StrOutputParser()` = iska output, uska input |
+| 2 | **Sequential** | `{"text": report_chain} \| summary_prompt \| model \| parser`, ya `RunnablePassthrough.assign` |
+| 3 | **Parallel** | `RunnableParallel(notes=…, quiz=…)` → dict, dono ek saath |
+| 4 | **Conditional** | classifier (Pydantic) + `RunnableBranch` ya `RunnableLambda(route)` |
+| 5 | **Run** | invoke · batch (`max_concurrency`) · stream · ainvoke |
+| 6 | **Pakka** | `with_retry` + `with_fallbacks`, `set_debug`, LangSmith; `LLMChain` → LCEL |
+
+<p>
+  <img src="langchain-ep4/pages/page-05.jpg" alt="Parallel chain" width="240" />
+  <img src="langchain-ep4/pages/page-06.jpg" alt="Conditional chain" width="240" />
+  <img src="langchain-ep4/pages/page-12.jpg" alt="Purana vs naya chains" width="240" />
+</p>
+
+## 15 · LangChain Series · EP 5: Indexing + RAG
+
+500 page ki PDF, 2 second mein sahi page:
+
+| # | Part | Ek line |
+| --- | --- | --- |
+| 1 | **Load** | `PyPDFLoader` → har page ek Document; `page` 0 se, user ko `page_label` dikhao |
+| 2 | **Split** | `RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)` |
+| 3 | **Store** | Chroma (`persist_directory`) + fixed `ids` = duplicate nahi; FAISS / InMemory |
+| 4 | **Retrieve** | `as_retriever(search_kwargs={"k": 4})`, MMR, metadata filter |
+| 5 | **Generate** | `{"context": retriever \| format_docs, "question": RunnablePassthrough()} \| prompt \| model` |
+| ! | **Galat jawab?** | Pehle retriever check karo; embedding model badla = re-index |
+
+<p>
+  <img src="langchain-ep5/pages/page-02.jpg" alt="RAG ke 2 phase" width="240" />
+  <img src="langchain-ep5/pages/page-10.jpg" alt="Poora rag.py" width="240" />
+  <img src="langchain-ep5/pages/page-12.jpg" alt="RAG kahan tootta hai" width="240" />
+</p>
+
+## 16 · LangChain Series · EP 6: Memory
+
+"Mera naam kya hai?" — ab bot nahi bhoolega:
+
+| # | Part | Ek line |
+| --- | --- | --- |
+| 1 | **Checkpointer** | `create_agent(..., checkpointer=InMemorySaver())` + `{"configurable": {"thread_id": "…"}}` |
+| 2 | **Pakki memory** | `SqliteSaver` (memory.db) / `PostgresSaver` + `setup()` |
+| 3 | **Trim** | `@before_model` + `RemoveMessage(id=REMOVE_ALL_MESSAGES)` |
+| 4 | **Summary** | `SummarizationMiddleware(model, trigger=("tokens", 4000), keep=("messages", 20))` |
+| 5 | **Long-term** | `store=InMemoryStore()` + `ToolRuntime` tools: naye thread mein bhi yaad |
+| ! | **Legacy** | `ConversationBufferMemory` → checkpointer (`langchain.memory` v1 mein nahi) |
+
+<p>
+  <img src="langchain-ep6/pages/page-04.jpg" alt="Checkpointer: memory 3 lines mein" width="240" />
+  <img src="langchain-ep6/pages/page-09.jpg" alt="Long-term store" width="240" />
+  <img src="langchain-ep6/pages/page-12.jpg" alt="Memory design checklist" width="240" />
+</p>
+
+## 17 · LangChain Series · EP 7: Agents + Tools
+
+Model khud decide kare — kaunsa tool, kab:
+
+| # | Part | Ek line |
+| --- | --- | --- |
+| 1 | **Tools** | `@tool` + docstring (= description) + type hints (= args schema) |
+| 2 | **Andar** | `bind_tools` → `ai.tool_calls` → `tool.invoke(tool_call)` → `ToolMessage` |
+| 3 | **Agent** | `create_agent(model, tools, system_prompt)` → `result["messages"][-1].text` |
+| 4 | **Runtime** | `ToolRuntime[Context]` (user_id server se), `@wrap_tool_call` error handler |
+| 5 | **Middleware** | ModelCallLimit · ToolCallLimit · PII · ModelFallback · `@dynamic_prompt` |
+| 6 | **HITL** | `HumanInTheLoopMiddleware(interrupt_on=…)` + checkpointer + `Command(resume=…)` |
+
+<p>
+  <img src="langchain-ep7/pages/page-05.jpg" alt="Tool calling bina agent" width="240" />
+  <img src="langchain-ep7/pages/page-06.jpg" alt="create_agent aur message trace" width="240" />
+  <img src="langchain-ep7/pages/page-11.jpg" alt="Human-in-the-loop" width="240" />
+</p>
+
+## 18 · LangChain Series · EP 8: Full Project
+
+Series ka final — "Billu Docs Bot", company PDFs pe RAG agent, zero se live tak:
+
+| # | File | Ek line |
+| --- | --- | --- |
+| 1 | **config.py** | Model `.env` ke `CHAT_MODEL` se, Chroma `db/` mein |
+| 2 | **ingest.py** | PDFs → chunks → Chroma, md5 ids = dobara chalao toh duplicate nahi |
+| 3 | **tools.py** | `search_docs` (`content_and_artifact`): text model ko, docs app ko |
+| 4 | **agent.py** | `create_agent` + `SqliteSaver` + summary + call limit |
+| 5 | **api.py · ui.py** | FastAPI `/chat` + `/chat/stream`, Streamlit chat |
+| 6 | **eval.py** | golden sawaal → retrieval hit rate + answer score; LangSmith traces |
+
+<p>
+  <img src="langchain-ep8/pages/page-02.jpg" alt="Architecture" width="240" />
+  <img src="langchain-ep8/pages/page-06.jpg" alt="agent.py" width="240" />
+  <img src="langchain-ep8/pages/page-11.jpg" alt="eval.py" width="240" />
 </p>
 
 ---

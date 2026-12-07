@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LangChain EP 6: Memory · Billu Bhaiya</title>
+  <meta name="description" content="Billu Bhaiya ka free LangChain guide: EP 6 — checkpointer + thread_id, SQLite / Postgres, trim, summary aur long-term store." />
+  <meta name="upaay:date" content="2026-12-08" />
+  <meta property="og:title" content="LangChain Series EP 6: Memory — Free Guide" />
+  <meta property="og:description" content="&quot;Mera naam kya hai?&quot; — ab bot nahi bhoolega: checkpointer, threads, trim, summary, long-term store. (PDF)" />
+  <meta property="og:image" content="pages/page-01.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #1d1a2b; --red: #e8452c; --green: #1fa37a; --blue: #2f6fdb; --turmeric: #ffcf4a; --paper: #fbfaf7; --grey: #5b5770; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Baloo 2", system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.45; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+    header { background: var(--turmeric); border-bottom: 5px solid var(--ink); padding: 40px 0 34px; }
+    .back { display: inline-block; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+    .badge { display: inline-block; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 1px; padding: 4px 14px; border-radius: 20px; }
+    h1 { font-size: clamp(36px, 8vw, 60px); line-height: 1.02; margin: 16px 0 10px; font-weight: 800; }
+    h1 span { color: var(--red); }
+    .sub { font-size: 20px; font-weight: 600; }
+    .sub b { font-weight: 800; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); background: #fff; border: 4px solid var(--ink); border-radius: 16px; padding: 10px 20px; box-shadow: 0 6px 0 var(--ink); }
+    .btn.primary { background: var(--red); color: #fff; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+    section { padding: 34px 0 6px; }
+    h2 { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+    .steps { list-style: none; display: grid; gap: 10px; }
+    .steps li { display: flex; gap: 12px; align-items: center; background: #fff; border: 3px solid var(--ink); border-radius: 30px; padding: 6px 12px; font-weight: 600; }
+    .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
+    .steps b { font-weight: 800; }
+    .steps a { color: var(--ink); }
+    .pages { display: grid; gap: 18px; }
+    .pages img { width: 100%; height: auto; border: 4px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 0 rgba(29, 26, 43, 0.15); display: block; background: #fff; }
+    footer { margin: 40px 0 0; padding: 26px 0 40px; border-top: 3px solid #e3e0d6; color: var(--grey); font-size: 16px; }
+    footer a { color: var(--ink); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back" href="https://upaaylabs.com/learn">← Saare guides</a><br />
+      <span class="badge">BILLU BHAIYA · LANGCHAIN SERIES · EP 6</span>
+      <h1>LangChain: <span>Memory</span></h1>
+      <p class="sub"><b>Bot pichli baat bhool jaata hai?</b> LangChain v1 mein memory = <b>checkpointer + thread_id</b>. Restart-proof SQLite / Postgres, lambi chat ke liye trim + summary, aur har chat mein user ki profile yaad rakhne wala store.</p>
+      <!-- PDF buttons go through https://upaaylabs.com/learn/<folder>.pdf (free, email popup). For a new guide, change <folder>. -->
+      <div class="btns">
+        <a class="btn primary" href="https://upaaylabs.com/learn/langchain-ep6.pdf">⬇ Download PDF</a>
+        <a class="btn" href="https://upaaylabs.com/learn/langchain-ep6.pdf?view=1" target="_blank" rel="noopener">Open PDF</a>
+        <a class="btn" href="https://upaaylabs.com/learn#quiz">🏆 Free quiz khelo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Ek nazar mein</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><span><b>Checkpointer</b> — <code>create_agent(..., checkpointer=InMemorySaver())</code>, 3 lines</span></li>
+        <li><span class="n">2</span><span><b>Threads</b> — <code>thread_id</code> = alag chat, get_state, delete_thread</span></li>
+        <li><span class="n">3</span><span><b>Pakki memory</b> — <code>SqliteSaver</code> / <code>PostgresSaver</code></span></li>
+        <li><span class="n">4</span><span><b>Trim</b> — <code>@before_model</code> middleware + <code>RemoveMessage</code></span></li>
+        <li><span class="n">5</span><span><b>Summary</b> — <code>SummarizationMiddleware(trigger=…, keep=…)</code></span></li>
+        <li><span class="n">6</span><span><b>Long-term</b> — Store + <code>ToolRuntime</code>: naye thread mein bhi yaad</span></li>
+        <li><span class="n">7</span><span><b>Bina agent</b> — custom state + LangGraph <code>StateGraph</code> chatbot</span></li>
+        <li style="background: #ffcf4a"><span class="n" style="background: var(--red)">!</span><span><b>Purana vs naya</b> — ConversationBufferMemory kahan gaya + errors + memory design checklist</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>LangChain Series · 8 episodes</h2>
+      <ol class="steps">
+        <li><span class="n" style="background: var(--green)">1</span><span><a href="../langchain-ep1/"><b>EP 1</b> — 6 Core Concepts + kya legacy hai ✓</a></span></li>
+        <li><span class="n" style="background: var(--green)">2</span><span><a href="../langchain-ep2/"><b>EP 2</b> — Models: live code (chat models, provider switch, embeddings) ✓</a></span></li>
+        <li><span class="n" style="background: var(--green)">3</span><span><a href="../langchain-ep3/"><b>EP 3</b> — Prompts: templates, roles, few-shot ✓</a></span></li>
+        <li><span class="n" style="background: var(--green)">4</span><span><a href="../langchain-ep4/"><b>EP 4</b> — Chains: LCEL, parallel, parsers ✓</a></span></li>
+        <li><span class="n" style="background: var(--green)">5</span><span><a href="../langchain-ep5/"><b>EP 5</b> — Indexing + RAG: PDF se jawab ✓</a></span></li>
+        <li style="background: #93ddb9"><span class="n" style="background: var(--green)">6</span><span><b>EP 6</b> — Memory: checkpointer + threads ✓</span></li>
+        <li><span class="n" style="background: var(--green)">7</span><span><a href="../langchain-ep7/"><b>EP 7</b> — Agents + Tools: create_agent ✓</a></span></li>
+        <li><span class="n" style="background: var(--green)">8</span><span><a href="../langchain-ep8/"><b>EP 8</b> — Full project: RAG agent end to end ✓</a></span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Poora guide (14 pages)</h2>
+      <div class="pages">
+        <img src="pages/page-01.jpg" alt="Cover: LangChain EP 6, Memory" width="720" height="1280" />
+        <img src="pages/page-02.jpg" alt="Bot bhool kyun jaata hai: short-term vs long-term memory" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-03.jpg" alt="Haath wali memory ki 4 dikkatein" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-04.jpg" alt="Checkpointer: memory 3 lines mein" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-05.jpg" alt="Threads: alag chat, get_state, delete_thread" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-06.jpg" alt="Pakki memory: SqliteSaver aur PostgresSaver" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-07.jpg" alt="Lambi chat: trim middleware" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-08.jpg" alt="SummarizationMiddleware aur trim_messages" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-09.jpg" alt="Long-term Store aur ToolRuntime tools" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-10.jpg" alt="Custom state aur LangGraph chatbot" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-11.jpg" alt="Purana vs naya memory aur common errors" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-12.jpg" alt="Memory design: kya yaad rakhein, production checklist" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-13.jpg" alt="Cheat sheet aur self-check" width="720" height="1280" loading="lazy" />
+        <img src="pages/page-14.jpg" alt="Bot ab yaad rakhta hai: AI audit prompt aur EP 7" width="720" height="1280" loading="lazy" />
+      </div>
+      <div class="btns" style="margin-top: 26px">
+        <a class="btn primary" href="https://upaaylabs.com/learn/langchain-ep6.pdf">⬇ Download PDF</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Made by Billu Bhaiya · <a href="https://github.com/RupakGhosh4865" target="_blank" rel="noopener">github.com/RupakGhosh4865</a> · <a href="https://upaaylabs.com/learn">Saare guides</a><br />
+      LangChain tezi se badalta hai — code langchain 1.5, langgraph 1.2 (Dec 2026) pe check kiya hai; model names aur versions official docs se check karo.
+    </div>
+  </footer>
+</body>
+</html>
