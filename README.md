@@ -15,12 +15,12 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
   <img src="genai-engineer-roadmap/pages/page-01.jpg" alt="GenAI Engineer Roadmap 2026 guide cover" width="260" />
   <img src="langchain-ep1/pages/page-01.jpg" alt="LangChain Series EP 1 guide cover" width="260" />
   <img src="langchain-ep2/pages/page-01.jpg" alt="LangChain Series EP 2 guide cover" width="260" />
-  <img src="langchain-ep3/pages/page-01.jpg" alt="LangChain Series EP 3 guide cover" width="260" />
-  <img src="langchain-ep4/pages/page-01.jpg" alt="LangChain Series EP 4 guide cover" width="260" />
-  <img src="langchain-ep5/pages/page-01.jpg" alt="LangChain Series EP 5 guide cover" width="260" />
-  <img src="langchain-ep6/pages/page-01.jpg" alt="LangChain Series EP 6 guide cover" width="260" />
-  <img src="langchain-ep7/pages/page-01.jpg" alt="LangChain Series EP 7 guide cover" width="260" />
-  <img src="langchain-ep8/pages/page-01.jpg" alt="LangChain Series EP 8 guide cover" width="260" />
+  <img src="https://upaaylabs.com/products/langchain-ep3-8/ep03/page-01-540.webp" alt="LangChain Series EP 3 guide cover" width="260" />
+  <img src="https://upaaylabs.com/products/langchain-ep3-8/ep04/page-01-540.webp" alt="LangChain Series EP 4 guide cover" width="260" />
+  <img src="https://upaaylabs.com/products/langchain-ep3-8/ep05/page-01-540.webp" alt="LangChain Series EP 5 guide cover" width="260" />
+  <img src="https://upaaylabs.com/products/langchain-ep3-8/ep06/page-01-540.webp" alt="LangChain Series EP 6 guide cover" width="260" />
+  <img src="https://upaaylabs.com/products/langchain-ep3-8/ep07/page-01-540.webp" alt="LangChain Series EP 7 guide cover" width="260" />
+  <img src="https://upaaylabs.com/products/langchain-ep3-8/ep08/page-01-540.webp" alt="LangChain Series EP 8 guide cover" width="260" />
 </p>
 
 ## 📄 Guides
@@ -39,12 +39,12 @@ Reels ke full detail versions — phone pe padhne ke liye, 11–21 pages each.
 | **GenAI Engineer Roadmap 2026** — 8 levels (Python se LoRA tak) · 3 projects · 31 reported interview sawaal · 90-din plan | [Free PDF](https://upaaylabs.com/learn/genai-engineer-roadmap.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/genai-engineer-roadmap/) |
 | **LangChain Series · EP 1: 6 Core Concepts** — Models · Prompts · Chains · Indexing · Memory · Agents + kya legacy hai (v1 code) | [Free PDF](https://upaaylabs.com/learn/langchain-ep1.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep1/) |
 | **LangChain Series · EP 2: Models Live Code** — setup · chat model · OpenAI ⇄ Claude ⇄ Gemini 1 line mein · Hugging Face · embeddings | [Free PDF](https://upaaylabs.com/learn/langchain-ep2.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep2/) |
-| **LangChain Series · EP 3: Prompts → Parsers** — PromptTemplate · messages · few-shot · structured output · 4 output parsers | [Free PDF](https://upaaylabs.com/learn/langchain-ep3.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep3/) |
-| **LangChain Series · EP 4: Chains (LCEL)** — pipe · sequential · parallel · conditional · Runnables · retry + fallback | [Free PDF](https://upaaylabs.com/learn/langchain-ep4.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep4/) |
-| **LangChain Series · EP 5: Indexing + RAG** — load · split · embed · Chroma · retriever · page number ke saath jawab | [Free PDF](https://upaaylabs.com/learn/langchain-ep5.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep5/) |
-| **LangChain Series · EP 6: Memory** — checkpointer + thread_id · SQLite / Postgres · trim · summary · long-term store | [Free PDF](https://upaaylabs.com/learn/langchain-ep6.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep6/) |
-| **LangChain Series · EP 7: Agents + Tools** — @tool · create_agent · middleware · human-in-the-loop · structured response | [Free PDF](https://upaaylabs.com/learn/langchain-ep7.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep7/) |
-| **LangChain Series · EP 8: Full Project** — RAG agent end to end: ingest · search tool · memory · FastAPI · Streamlit · eval | [Free PDF](https://upaaylabs.com/learn/langchain-ep8.pdf) | [Read online](https://rupakghosh4865.github.io/startup-idea-guide/langchain-ep8/) |
+| **LangChain Series · EP 3: Prompts → Parsers** — PromptTemplate · messages · few-shot · structured output · 4 output parsers | 🔒 [Unlock EP 3-8](https://upaaylabs.com/learn#langchain) | [Free preview](https://upaaylabs.com/learn/langchain-ep3) |
+| **LangChain Series · EP 4: Chains (LCEL)** — pipe · sequential · parallel · conditional · Runnables · retry + fallback | 🔒 [Unlock EP 3-8](https://upaaylabs.com/learn#langchain) | [Free preview](https://upaaylabs.com/learn/langchain-ep4) |
+| **LangChain Series · EP 5: Indexing + RAG** — load · split · embed · Chroma · retriever · page number ke saath jawab | 🔒 [Unlock EP 3-8](https://upaaylabs.com/learn#langchain) | [Free preview](https://upaaylabs.com/learn/langchain-ep5) |
+| **LangChain Series · EP 6: Memory** — checkpointer + thread_id · SQLite / Postgres · trim · summary · long-term store | 🔒 [Unlock EP 3-8](https://upaaylabs.com/learn#langchain) | [Free preview](https://upaaylabs.com/learn/langchain-ep6) |
+| **LangChain Series · EP 7: Agents + Tools** — @tool · create_agent · middleware · human-in-the-loop · structured response | 🔒 [Unlock EP 3-8](https://upaaylabs.com/learn#langchain) | [Free preview](https://upaaylabs.com/learn/langchain-ep7) |
+| **LangChain Series · EP 8: Full Project** — RAG agent end to end: ingest · search tool · memory · FastAPI · Streamlit · eval | 🔒 [Unlock EP 3-8](https://upaaylabs.com/learn#langchain) | [Free preview](https://upaaylabs.com/learn/langchain-ep8) |
 
 ## 1 · Startup Idea se Paying Customer tak
 
@@ -294,11 +294,7 @@ AI se sirf JSON maanga, aaya "Sure! Here is your JSON…" aur app crash? Episode
 | 5 | **Structured output** | `with_structured_output(Schema)`: TypedDict / JSON schema = dict, Pydantic = validated object |
 | 6 | **Parsers** | Str · Json (schema check nahi) · Structured (legacy, `langchain_classic`) · Pydantic |
 
-<p>
-  <img src="langchain-ep3/pages/page-06.jpg" alt="ChatPromptTemplate, trap aur MessagesPlaceholder" width="240" />
-  <img src="langchain-ep3/pages/page-08.jpg" alt="Structured output: TypedDict, Pydantic, JSON schema" width="240" />
-  <img src="langchain-ep3/pages/page-11.jpg" alt="Parser vs structured output" width="240" />
-</p>
+🔒 EP 3-8 ke pehle 2 pages free hain: [EP 3 ka free preview](https://upaaylabs.com/learn/langchain-ep3). Poore EP 3-8 (6 PDFs) [upaaylabs.com/learn](https://upaaylabs.com/learn#langchain) pe unlock karo.
 
 ## 14 · LangChain Series · EP 4: Chains (LCEL)
 
@@ -313,11 +309,7 @@ Ek input, kai kaam — ek line ki chain:
 | 5 | **Run** | invoke · batch (`max_concurrency`) · stream · ainvoke |
 | 6 | **Pakka** | `with_retry` + `with_fallbacks`, `set_debug`, LangSmith; `LLMChain` → LCEL |
 
-<p>
-  <img src="langchain-ep4/pages/page-05.jpg" alt="Parallel chain" width="240" />
-  <img src="langchain-ep4/pages/page-06.jpg" alt="Conditional chain" width="240" />
-  <img src="langchain-ep4/pages/page-12.jpg" alt="Purana vs naya chains" width="240" />
-</p>
+🔒 EP 3-8 ke pehle 2 pages free hain: [EP 4 ka free preview](https://upaaylabs.com/learn/langchain-ep4). Poore EP 3-8 (6 PDFs) [upaaylabs.com/learn](https://upaaylabs.com/learn#langchain) pe unlock karo.
 
 ## 15 · LangChain Series · EP 5: Indexing + RAG
 
@@ -332,11 +324,7 @@ Ek input, kai kaam — ek line ki chain:
 | 5 | **Generate** | `{"context": retriever \| format_docs, "question": RunnablePassthrough()} \| prompt \| model` |
 | ! | **Galat jawab?** | Pehle retriever check karo; embedding model badla = re-index |
 
-<p>
-  <img src="langchain-ep5/pages/page-02.jpg" alt="RAG ke 2 phase" width="240" />
-  <img src="langchain-ep5/pages/page-10.jpg" alt="Poora rag.py" width="240" />
-  <img src="langchain-ep5/pages/page-12.jpg" alt="RAG kahan tootta hai" width="240" />
-</p>
+🔒 EP 3-8 ke pehle 2 pages free hain: [EP 5 ka free preview](https://upaaylabs.com/learn/langchain-ep5). Poore EP 3-8 (6 PDFs) [upaaylabs.com/learn](https://upaaylabs.com/learn#langchain) pe unlock karo.
 
 ## 16 · LangChain Series · EP 6: Memory
 
@@ -351,11 +339,7 @@ Ek input, kai kaam — ek line ki chain:
 | 5 | **Long-term** | `store=InMemoryStore()` + `ToolRuntime` tools: naye thread mein bhi yaad |
 | ! | **Legacy** | `ConversationBufferMemory` → checkpointer (`langchain.memory` v1 mein nahi) |
 
-<p>
-  <img src="langchain-ep6/pages/page-04.jpg" alt="Checkpointer: memory 3 lines mein" width="240" />
-  <img src="langchain-ep6/pages/page-09.jpg" alt="Long-term store" width="240" />
-  <img src="langchain-ep6/pages/page-12.jpg" alt="Memory design checklist" width="240" />
-</p>
+🔒 EP 3-8 ke pehle 2 pages free hain: [EP 6 ka free preview](https://upaaylabs.com/learn/langchain-ep6). Poore EP 3-8 (6 PDFs) [upaaylabs.com/learn](https://upaaylabs.com/learn#langchain) pe unlock karo.
 
 ## 17 · LangChain Series · EP 7: Agents + Tools
 
@@ -370,11 +354,7 @@ Model khud decide kare — kaunsa tool, kab:
 | 5 | **Middleware** | ModelCallLimit · ToolCallLimit · PII · ModelFallback · `@dynamic_prompt` |
 | 6 | **HITL** | `HumanInTheLoopMiddleware(interrupt_on=…)` + checkpointer + `Command(resume=…)` |
 
-<p>
-  <img src="langchain-ep7/pages/page-05.jpg" alt="Tool calling bina agent" width="240" />
-  <img src="langchain-ep7/pages/page-06.jpg" alt="create_agent aur message trace" width="240" />
-  <img src="langchain-ep7/pages/page-11.jpg" alt="Human-in-the-loop" width="240" />
-</p>
+🔒 EP 3-8 ke pehle 2 pages free hain: [EP 7 ka free preview](https://upaaylabs.com/learn/langchain-ep7). Poore EP 3-8 (6 PDFs) [upaaylabs.com/learn](https://upaaylabs.com/learn#langchain) pe unlock karo.
 
 ## 18 · LangChain Series · EP 8: Full Project
 
@@ -389,11 +369,7 @@ Series ka final — "Billu Docs Bot", company PDFs pe RAG agent, zero se live ta
 | 5 | **api.py · ui.py** | FastAPI `/chat` + `/chat/stream`, Streamlit chat |
 | 6 | **eval.py** | golden sawaal → retrieval hit rate + answer score; LangSmith traces |
 
-<p>
-  <img src="langchain-ep8/pages/page-02.jpg" alt="Architecture" width="240" />
-  <img src="langchain-ep8/pages/page-06.jpg" alt="agent.py" width="240" />
-  <img src="langchain-ep8/pages/page-11.jpg" alt="eval.py" width="240" />
-</p>
+🔒 EP 3-8 ke pehle 2 pages free hain: [EP 8 ka free preview](https://upaaylabs.com/learn/langchain-ep8). Poore EP 3-8 (6 PDFs) [upaaylabs.com/learn](https://upaaylabs.com/learn#langchain) pe unlock karo.
 
 ---
 
